@@ -1,0 +1,10 @@
+node_modules/
+bun.lock
+.DS_Store
+session-*.md
+*.log
+antigravity-accounts.json
+.gitignore
+antigravity-accounts.json.*.tmp
+antigravity-signature-cache.json
+antigravity-logs/
