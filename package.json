@@ -1,6 +1,6 @@
 {
   "dependencies": {
     "@opencode-ai/plugin": "1.18.32",
-    "opencode-antigravity-auth": "^1.6.0"
+    "opencode-antigravity-auth": "^2.1.2"
   }
 }
