@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": ["C:/Users/abhianu/.config/opencode/node_modules/opencode-antigravity-auth"],
+  "plugins": ["opencode-antigravity-auth"],
   "model": "google/antigravity-gemini-3.8-flash-high",
   "agent": {
     "build": {
