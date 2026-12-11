@@ -1,6 +1,12 @@
 {
+  "scripts": {
+    "postinstall": "patch-package"
+  },
   "dependencies": {
     "@opencode-ai/plugin": "1.18.32",
     "opencode-antigravity-auth": "^2.1.2"
+  },
+  "devDependencies": {
+    "patch-package": "^8.0.1"
   }
 }

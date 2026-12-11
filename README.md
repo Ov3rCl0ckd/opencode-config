@@ -22,7 +22,7 @@ Requires **OpenCode 2.1.2+** and **Node.js 20+**.
 ```bash
 git clone https://github.com/Ov3rCl0ckd/opencode-config.git ~/.config/opencode
 cd ~/.config/opencode
-npm install
+npm install                  # also applies patches/opencode-antigravity-auth+2.1.2.patch
 opencode auth login google   # choose "Google OAuth (Antigravity)"
 ```
 
@@ -57,6 +57,16 @@ OpenCode reads global config from `~/.config/opencode/` on **all platforms**, in
 - The relative path is portable across Windows/macOS/Linux, so no home-directory path needs editing.
 - If you prefer the npm registry instead of `npm install` in this folder, swap it for `"opencode-antigravity-auth@latest"`.
 - `providers.google.models` overrides are kept for reference. They are **not** required — the plugin discovers every model your signed-in Google accounts can use and caches the catalog for one hour, and any entry not in that catalog is disabled automatically.
+
+### Included patch (needed on OpenCode 2.2+)
+
+`patches/opencode-antigravity-auth+2.1.2.patch` is applied automatically by `npm install` through the `postinstall` script. It fixes problems in the published 2.1.2 build:
+
+- **`Antigravity plugin has been disposed`** (upstream [#610](https://github.com/NoeFabris/opencode-antigravity-auth/issues/610)) — OpenCode creates one plugin instance per location, but the provider/SDK registrations are global. When an idle location is evicted or the config reloads, that instance's cleanup disposes the registration that running sessions still hold. The patch keeps a reload-stable registry of instances and forwards stale requests to the instance that replaced them in the same workspace (based on upstream PR [#613](https://github.com/NoeFabris/opencode-antigravity-auth/pull/613)).
+- **Google `429` masked as `403 Forbidden`** (upstream [#622](https://github.com/NoeFabris/opencode-antigravity-auth/issues/622), PR [#623](https://github.com/NoeFabris/opencode-antigravity-auth/pull/623)) — neutralizes the `tools.opencode.session_move` string that Google's filter rejects, and stops treating a bare `429` as a reason to fall back to the gemini-cli quota path.
+- Treats `resource has been exhausted` as a capacity error instead of quota exhaustion.
+
+The patch is tied to plugin version **2.1.2**. If you upgrade the plugin, delete `patches/`, reinstall, and check whether upstream shipped the fixes. On an already-running OpenCode, `Antigravity plugin has been disposed` can still appear for sessions created before the patched module loaded — restart with `opencode service restart` (or fully quit and reopen OpenCode).
 
 ---
 

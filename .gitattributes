@@ -1,0 +1,2 @@
+# patch-package patches must stay LF on every platform.
+*.patch text eol=lf
