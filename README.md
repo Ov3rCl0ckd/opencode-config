@@ -56,7 +56,7 @@ OpenCode reads global config from `~/.config/opencode/` on **all platforms**, in
 - `plugins` (plural) is the OpenCode V2 key; `plugin` is deprecated.
 - The relative path is portable across Windows/macOS/Linux, so no home-directory path needs editing.
 - If you prefer the npm registry instead of `npm install` in this folder, swap it for `"opencode-antigravity-auth@latest"`.
-- `providers.google.models` overrides are **not** required. The plugin discovers every model your signed-in Google accounts can use and caches the catalog for one hour.
+- `providers.google.models` overrides are kept for reference. They are **not** required — the plugin discovers every model your signed-in Google accounts can use and caches the catalog for one hour, and any entry not in that catalog is disabled automatically.
 
 ---
 
